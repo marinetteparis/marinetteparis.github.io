@@ -1,6 +1,8 @@
-/* Envoi des demandes (Netlify Forms, formulaire « demande »). Repli : e-mail pré-rempli. */
+/* Envoi des demandes : Web3Forms si une clé est renseignée (hébergement GitHub Pages), sinon Netlify Forms (formulaire « demande »). Repli : e-mail pré-rempli. */
 (function () {
   'use strict';
+  var W3F_KEY = '0579a3a9-466d-4ab2-8aef-3fb06678eb91';
+  var useW3F = /^[0-9a-f-]{36}$/i.test(W3F_KEY);
   var KNOWN = { nom: 1, email: 1, telephone: 1, message: 1 };
   function labelOf(el) {
     var id = el.id, l = id && document.querySelector('label[for="' + id + '"]');
@@ -48,7 +50,17 @@
         data.details = extra.concat(r ? ['', r] : []).join('\n');
         if (btn) btn.disabled = true;
         var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        var req = useW3F
+          ? (function () {
+              var fd = new FormData(), o = { access_key: W3F_KEY, subject: 'Demande Marinette Paris' + (data.nom ? ' · ' + data.nom : '') + ' · ' + page, from_name: 'Site marinette.paris',
+                page: location.origin + page, nom: data.nom, email: data.email, telephone: data.telephone, message: data.message, details: data.details };
+              if (data.email) o.replyto = data.email;
+              Object.keys(o).forEach(function (k) { fd.append(k, o[k] || ''); });
+              return fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+            })()
+              .then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error(j.message || res.status); return res; }); })
+          : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+        req
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
             try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('mp:') === 0) sessionStorage.removeItem(k); }); } catch (x) {}
