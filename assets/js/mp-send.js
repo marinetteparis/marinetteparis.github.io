@@ -1,0 +1,67 @@
+/* Envoi des demandes (Netlify Forms, formulaire « demande »). Repli : e-mail pré-rempli. */
+(function () {
+  'use strict';
+  var KNOWN = { nom: 1, email: 1, telephone: 1, message: 1 };
+  function labelOf(el) {
+    var id = el.id, l = id && document.querySelector('label[for="' + id + '"]');
+    if (!l) l = el.closest('label');
+    return (l ? l.textContent : el.name).replace(/\s+/g, ' ').trim();
+  }
+  function recap(vals, state) {
+    var out = [];
+    if (!vals.rows && state) { var sel = Object.keys(state).filter(function (k) { var v = state[k]; return v !== '' && v != null && typeof v !== 'object'; }).map(function (k) { return k + ' = ' + state[k]; }); if (sel.length) out.push('Sélection : ' + sel.join(', ')); }
+    if (vals.chosenLine) out.push('Choix : ' + vals.chosenLine + (vals.totalLabel ? ' — ' + vals.totalLabel : ''));
+    (vals.rows || []).forEach(function (r) { out.push(r.label + ' : ' + r.value); });
+    (vals.lines || []).forEach(function (l) { out.push('• ' + [l.label, l.detail, l.price].filter(function (x) { return x != null && x !== ''; }).join(' — ')); });
+    if (vals.reqLabel) out.push('Demandes : ' + vals.reqLabel);
+    if (vals.occLabel) out.push('Occasion : ' + vals.occLabel);
+    if (vals.escLabel) out.push('Départ : ' + vals.escLabel);
+    if (vals.total && vals.total.value) out.push((document.documentElement.lang === 'en' ? 'Indicative total: ' : 'Total indicatif : ') + vals.total.value);
+    return out.join('\n');
+  }
+  window.MP_EXTEND = function (page) {
+    return function (L, vals) {
+      var send = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var btn = e && e.currentTarget;
+        var scope = (btn && btn.closest && btn.closest('form, main, section, aside')) || document;
+        if (scope.tagName !== 'FORM' && btn && btn.closest('section')) scope = btn.closest('section');
+        if (!scope.querySelector('[name="email"]')) scope = document;
+        var fields = scope.querySelectorAll('input[name], textarea[name], select[name]');
+        var data = { 'form-name': 'demande', page: page, nom: '', email: '', telephone: '', message: '', details: '', 'bot-field': '' };
+        var extra = [];
+        for (var i = 0; i < fields.length; i++) {
+          var f = fields[i];
+          if (f.name === 'bot-field') continue;
+          if (f.required && !f.value.trim()) { f.reportValidity ? f.reportValidity() : f.focus(); return; }
+          if (f.type === 'email' && f.value && !f.checkValidity()) { f.reportValidity(); return; }
+          if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) continue;
+          var v = (f.value || '').trim(); if (!v || v === 'on') continue;
+          if (KNOWN[f.name]) data[f.name] = data[f.name] ? data[f.name] + '\n' + v : v;
+          else extra.push(labelOf(f) + ' : ' + v);
+        }
+        if (!data.email && !data.telephone) {
+          var em = document.querySelector('[name="email"]');
+          if (em) { em.required = true; em.reportValidity(); return; }
+        }
+        var r = recap(vals, L.state);
+        data.details = extra.concat(r ? ['', r] : []).join('\n');
+        if (btn) btn.disabled = true;
+        var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('mp:') === 0) sessionStorage.removeItem(k); }); } catch (x) {}
+            location.href = document.documentElement.lang === 'en' ? '/en/thank-you/' : '/merci/';
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            var en = document.documentElement.lang === 'en';
+            var txt = ['Page : ' + page, (en ? 'Name: ' : 'Nom : ') + data.nom, (en ? 'Phone: ' : 'Téléphone : ') + data.telephone, '', data.message, '', data.details].join('\n');
+            location.href = 'mailto:reservations@marinette.paris?subject=' + encodeURIComponent(en ? 'Marinette Paris request' : 'Demande Marinette Paris') + '&body=' + encodeURIComponent(txt);
+          });
+      };
+      return { mpSend: send };
+    };
+  };
+})();

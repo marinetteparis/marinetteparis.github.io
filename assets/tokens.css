@@ -1,0 +1,94 @@
+/* Marinette Paris — tokens en variables CSS, tirés de tokens.json (système de design Marinette Paris). */
+@font-face { font-family: "Kalice"; src: url("fonts/Kalice-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kalice"; src: url("fonts/Kalice-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Kalice"; src: url("fonts/Kalice-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kalice"; src: url("fonts/Kalice-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sweet Sans Pro"; src: url("fonts/SweetSansPro-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sweet Sans Pro"; src: url("fonts/SweetSansPro-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --brown: #2b160b;
+  --terracotta: #a7532c;
+  --cream: #fbf6f4;
+  --gold: #cfac59;
+  --green: #1d4731;
+  --navy: #193556;
+  --white: #ffffff;
+  --taupe-100: #f0eae8;
+  --taupe-200: #dcd4d1;
+  --taupe-400: #8f817a;
+  --taupe-600: #73645c;
+  --bordeaux: #9b1c31;
+
+  --surface: var(--cream);
+  --surface-raised: var(--white);
+  --surface-sunken: var(--taupe-100);
+  --surface-inverse: var(--brown);
+  --ink: var(--brown);
+  --ink-muted: var(--taupe-600);
+  --ink-inverse: var(--cream);
+  --accent: var(--terracotta);
+  --accent-hover: #8f4524;
+  --on-accent: var(--white);
+  --line: var(--taupe-200);
+  --line-strong: var(--taupe-400);
+  --focus-ring: var(--terracotta);
+  --focus-ring-inverse: var(--cream);
+  --success: var(--green);
+  --success-soft: #e4ece6;
+  --warning: var(--gold);
+  --warning-soft: #f5edda;
+  --danger: var(--bordeaux);
+  --danger-soft: #f5e3e5;
+  --info: var(--navy);
+  --info-soft: #e3e8ee;
+  --occasion-love: var(--terracotta);
+  --occasion-family: var(--gold);
+  --occasion-friends: var(--green);
+  --occasion-business: var(--navy);
+
+  --font-serif: "Kalice", "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Sweet Sans Pro", "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-none: 0px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  --control-height: 50px;
+  --tile-size: 64px;
+  --icon-size: 24px;
+  --container: 1200px;
+
+  --shadow-overlay: 0 12px 32px rgba(43, 22, 11, 0.12);
+}
+
+/* Styles de texte : taille, interligne, graisse, réglage (famille et casse dans components/bundle.css). */
+.mp-display-italic { font-size: 56px; line-height: 62px; font-weight: 400; font-style: italic; letter-spacing: 0; }
+.mp-display { font-size: 56px; line-height: 62px; font-weight: 400; letter-spacing: 0; }
+.mp-title { font-size: 34px; line-height: 41px; font-weight: 400; letter-spacing: 0; }
+.mp-heading-caps { font-size: 32px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; }
+.mp-title-s { font-size: 24px; line-height: 30px; font-weight: 400; letter-spacing: 0; }
+.mp-body-serif { font-size: 20px; line-height: 29px; font-weight: 500; letter-spacing: 0.02em; }
+.mp-lead { font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -0.02em; }
+.mp-body { font-size: 16px; line-height: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.mp-ui { font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: -0.02em; }
+.mp-button { font-size: 16px; line-height: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.mp-label { font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: 0.05em; }
+.mp-overline { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.15em; }
+.mp-caption { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; }
+
+@media (max-width: 767px) {
+  .mp-display-italic, .mp-display { font-size: 40px; line-height: 44px; }
+  .mp-title { font-size: 28px; line-height: 34px; }
+}
