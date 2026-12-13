@@ -21,6 +21,41 @@
     if (vals.total && vals.total.value) out.push((document.documentElement.lang === 'en' ? 'Indicative total: ' : 'Total indicatif : ') + vals.total.value);
     return out.join('\n');
   }
+  // Save the date : réponse à l'invitation (même envoi, avec les choix faits dans la fenêtre)
+  window.mpRsvp = function (e, done) {
+    var btn = e && e.currentTarget, scope = (btn && btn.closest('[role="dialog"], form, section')) || document;
+    var en = document.documentElement.lang === 'en', o = { page: location.pathname }, out = [];
+    var fields = scope.querySelectorAll('input[name], textarea[name], select[name]');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.required && !String(f.value || '').trim()) { f.reportValidity ? f.reportValidity() : f.focus(); return; }
+      if (f.type === 'email' && f.value && !f.checkValidity()) { f.reportValidity(); return; }
+      var v = String(f.value || '').trim(); if (!v) continue;
+      if (/^(nom|last-name)$/.test(f.name)) o.nom = v; else if (f.name === 'email') o.email = v; else if (/^(telephone|phone)$/.test(f.name)) o.telephone = v;
+      out.push(labelOf(f) + ' : ' + v);
+    }
+    var pick = function (sel) { return Array.prototype.map.call(scope.querySelectorAll(sel), function (b) { return b.textContent.trim(); }).filter(Boolean); };
+    var seats = pick('[role="radio"][aria-checked="true"]'), topics = pick('button[aria-pressed="true"]');
+    var checks = Array.prototype.map.call(scope.querySelectorAll('label input[type="checkbox"]'), function (c) { return (c.checked ? '☑ ' : '☐ ') + c.closest('label').textContent.replace(/\s+/g, ' ').trim(); });
+    if (seats.length) out.push((en ? 'Seats: ' : 'Places : ') + seats.join(', '));
+    if (topics.length) out.push((en ? 'Interests: ' : 'Centres d’intérêt : ') + topics.join(', '));
+    out = out.concat(checks);
+    if (btn) btn.disabled = true;
+    var txt = out.join('\n'), subject = 'Save the date 29/01 · ' + (o.nom || '') + (seats.join('').indexOf('2') >= 0 || /deux|two/i.test(seats.join('')) ? ' · 2 places' : ' · 1 place');
+    var fail = function () {
+      if (btn) btn.disabled = false;
+      location.href = 'mailto:reservations@marinette.paris?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(txt);
+    };
+    if (!useW3F) return fail();
+    var fd = new FormData();
+    [['access_key', W3F_KEY], ['subject', subject], ['from_name', 'Site marinette.paris · Soirée'], ['page', location.origin + location.pathname], ['nom', o.nom || ''], ['email', o.email || ''], ['telephone', o.telephone || ''], ['details', txt]]
+      .forEach(function (p) { fd.append(p[0], p[1]); });
+    if (o.email) fd.append('replyto', o.email);
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error(j.message || res.status); }); })
+      .then(function () { if (btn) btn.disabled = false; done && done(); })
+      .catch(fail);
+  };
   window.MP_EXTEND = function (page) {
     return function (L, vals) {
       var send = function (e) {
