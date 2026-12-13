@@ -41,7 +41,7 @@
     if (topics.length) out.push((en ? 'Interests: ' : 'Centres d’intérêt : ') + topics.join(', '));
     out = out.concat(checks);
     if (btn) btn.disabled = true;
-    var txt = out.join('\n'), subject = 'Save the date 29/01 · ' + (o.nom || '') + (seats.join('').indexOf('2') >= 0 || /deux|two/i.test(seats.join('')) ? ' · 2 places' : ' · 1 place');
+    var txt = out.join('\n'), subject = 'Save the date 27/01 · ' + (o.nom || '') + (seats.join('').indexOf('2') >= 0 || /deux|two/i.test(seats.join('')) ? ' · 2 places' : ' · 1 place');
     var fail = function () {
       if (btn) btn.disabled = false;
       location.href = 'mailto:reservations@marinette.paris?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(txt);
