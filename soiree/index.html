@@ -600,7 +600,7 @@ document.addEventListener('click', function (e) { var b = e.target.closest && e.
 <script>(function(){
 
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { seats: 1, dossier: true, consent: true, booked: false, photo: 0, modal: false, topics: {} }; }
+constructor(props) { super(props); this.state = { seats: 1, dossier: false, consent: true, booked: false, photo: 0, modal: false, topics: {} }; }
 componentDidMount() { this.startPhotos(); this.onScroll = () => { const solid = (window.scrollY || document.documentElement.scrollTop || 0) > 240; if (solid !== !!this.state.solid) this.setState({ solid }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); }
 componentWillUnmount() { clearTimeout(this.ptimer); window.removeEventListener('scroll', this.onScroll); }
 startPhotos(i) { clearTimeout(this.ptimer); const cur = i === undefined ? this.state.photo : i; this.ptimer = setTimeout(() => { const n = (cur + 1) % 4; this.setState({ photo: n }); this.startPhotos(n); }, [7000, 7000, 7000, 12000][cur]); }
