@@ -31,7 +31,7 @@
       if (f.required && !String(f.value || '').trim()) { f.reportValidity ? f.reportValidity() : f.focus(); return; }
       if (f.type === 'email' && f.value && !f.checkValidity()) { f.reportValidity(); return; }
       var v = String(f.value || '').trim(); if (!v) continue;
-      if (/^(nom|last-name)$/.test(f.name)) o.nom = v; else if (f.name === 'email') o.email = v; else if (/^(telephone|phone)$/.test(f.name)) o.telephone = v;
+      if (/^(nom|last-name)$/.test(f.name)) o.nom = v; else if (f.type === 'email' || /^e-?mail/.test(f.name)) o.email = v; else if (f.type === 'tel' || /^(telephone|phone)/.test(f.name)) o.telephone = v;
       out.push(labelOf(f) + ' : ' + v);
     }
     var pick = function (sel) { return Array.prototype.map.call(scope.querySelectorAll(sel), function (b) { return b.textContent.trim(); }).filter(Boolean); };
@@ -41,7 +41,7 @@
     if (topics.length) out.push((en ? 'Interests: ' : 'Centres d’intérêt : ') + topics.join(', '));
     out = out.concat(checks);
     if (btn) btn.disabled = true;
-    var txt = out.join('\n'), subject = 'Save the date 27/01 · ' + (o.nom || '') + (seats.join('').indexOf('2') >= 0 || /deux|two/i.test(seats.join('')) ? ' · 2 places' : ' · 1 place');
+    var txt = out.join('\n'), subject = 'Save the date 27/01 · ' + (o.nom || '') + (seats.join('').indexOf('2') >= 0 || /deux|two|guest|accompagn/i.test(seats.join('')) ? ' · 2 places' : ' · 1 place');
     var fail = function () {
       if (btn) btn.disabled = false;
       location.href = 'mailto:reservations@marinette.paris?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(txt);
