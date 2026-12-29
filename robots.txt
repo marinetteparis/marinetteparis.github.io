@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /soiree/
-Disallow: /en/evening/
 Sitemap: https://marinette.paris/sitemap.xml
