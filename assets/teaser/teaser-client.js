@@ -21,9 +21,9 @@
         if (C.mode === 'w3f') {
           var fd = new FormData();
           var quand = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-          [['access_key', C.key], ['subject', 'Nouvelle inscription · Être informé de l’ouverture · ' + n], ['from_name', 'Marinette Paris · Site'],
-            ['Demande', 'Être informé de l’ouverture'], ['Prénom et nom', n], ['Adresse e-mail', m], ['Message', x || '(aucun message)'], ['Reçue le', quand],
-            ['Répondre', 'Répondez simplement à cet e-mail : la réponse part directement à ' + n + '.'], ['replyto', m], ['botcheck', '']]
+          // mêmes champs que emails/email-interne-contact.txt
+          [['access_key', C.key], ['subject', 'Marinette · Être informé de l’ouverture · ' + n], ['from_name', 'Marinette Paris · Site'],
+            ['Nom', n], ['E-mail', m], ['Message', x || '(aucun message)'], ['Reçu le', quand], ['replyto', m], ['botcheck', '']]
             .forEach(function (kv) { fd.append(kv[0], kv[1]); });
           if (Date.now() - t0 < 3000) return ok();
           p = fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd }).then(function (r) { return r.json(); });
