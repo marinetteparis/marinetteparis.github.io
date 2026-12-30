@@ -5,8 +5,8 @@
   var RE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var ONE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   var EVENTS = { onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', onsubmit: 'onSubmit', onkeydown: 'onKeyDown', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onfocus: 'onFocus', onblur: 'onBlur', ontoggle: 'onToggle' };
-  var RENAME = { 'class': 'className', 'for': 'htmlFor', tabindex: 'tabIndex', colspan: 'colSpan', rowspan: 'rowSpan', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', inputmode: 'inputMode', srcset: 'srcSet', crossorigin: 'crossOrigin', datetime: 'dateTime', enterkeyhint: 'enterKeyHint', allowfullscreen: 'allowFullScreen', frameborder: 'frameBorder', referrerpolicy: 'referrerPolicy', fetchpriority: 'fetchPriority', novalidate: 'noValidate', autofocus: 'autoFocus' };
-  var BOOL = { checked: 1, disabled: 1, open: 1, selected: 1, required: 1, hidden: 1, multiple: 1, readOnly: 1, autoFocus: 1, noValidate: 1 };
+  var RENAME = { 'class': 'className', 'for': 'htmlFor', tabindex: 'tabIndex', colspan: 'colSpan', rowspan: 'rowSpan', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', inputmode: 'inputMode', srcset: 'srcSet', crossorigin: 'crossOrigin', datetime: 'dateTime', enterkeyhint: 'enterKeyHint', allowfullscreen: 'allowFullScreen', frameborder: 'frameBorder', referrerpolicy: 'referrerPolicy', fetchpriority: 'fetchPriority', novalidate: 'noValidate', autofocus: 'autoFocus', playsinline: 'playsInline', autoplay: 'autoPlay' };
+  var BOOL = { checked: 1, disabled: 1, open: 1, selected: 1, required: 1, hidden: 1, multiple: 1, readOnly: 1, autoFocus: 1, noValidate: 1, loop: 1, muted: 1, allowFullScreen: 1, playsInline: 1, autoPlay: 1, controls: 1 };
 
   function camel(s) { return s.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
   function lookup(path, scope) { var parts = path.split('.'), o = scope; for (var i = 0; i < parts.length; i++) { if (o == null) return undefined; o = o[parts[i]]; } return o; }
@@ -118,6 +118,7 @@
       Host.prototype = Object.create(React.Component.prototype);
       Host.prototype.constructor = Host;
       Host.prototype.componentDidMount = function () { if (this.L.__save) this.L.__save(); if (this.L.componentDidMount) this.L.componentDidMount(); };
+      Host.prototype.componentDidUpdate = function (pp, ps) { if (this.L.componentDidUpdate) this.L.componentDidUpdate(pp, ps); };
       Host.prototype.componentWillUnmount = function () { if (this.L.componentWillUnmount) this.L.componentWillUnmount(); };
       Host.prototype.render = function () {
         var vals = this.L.renderVals() || {};

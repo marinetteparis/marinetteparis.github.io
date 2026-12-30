@@ -3,7 +3,7 @@
   'use strict';
   var C = window.__MP_CONTACT || { mode: 'api' };
   var t0 = Date.now();
-  var ERR = { required: 'Indiquez votre nom et votre e-mail.', email: 'Vérifiez votre adresse e-mail.', send: 'L’envoi n’a pas abouti. Écrivez-nous directement à amine@marinette.paris.' };
+  var ERR = { required: 'Indiquez votre nom et votre e-mail.', email: 'Vérifiez votre adresse e-mail.', send: 'L’envoi n’a pas abouti. Écrivez-nous directement à reservations@marinette.paris.' };
   window.__MP_TEASER = function (L) {
     var S = L.state || {};
     return {
